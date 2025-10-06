@@ -1,23 +1,46 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import Login from "./components/Login";
 
 function App() {
+  const [useServerState, setUseServerState] = React.useState({
+    status: "",
+    message: "",
+    user: "",
+  });
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <h1>Welcome to My App</h1>
+      testing
+      <button
+        onClick={async () => {
+          try {
+            const response = await fetch("http://localhost:3001/login", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                username: "admin",
+                password: "1234",
+              }),
+            });
+            const data = await response.json();
+            setUseServerState(data);
+          } catch (error) {
+            setUseServerState({
+              status: "error",
+              message: error.message,
+              user: "",
+            });
+          }
+        }}
+      >
+        Fetch Server Status
+      </button>
+      <p>Status: {useServerState.status}</p>
+      <p>Message: {useServerState.message}</p>
+      <p>User: {useServerState.user}</p>
+      <Login />
     </div>
   );
 }
