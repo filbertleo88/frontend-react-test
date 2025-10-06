@@ -1,5 +1,6 @@
 import React from "react";
 import Login from "./components/Login";
+import axios from "axios";
 
 function App() {
   const [useServerState, setUseServerState] = React.useState({
@@ -11,7 +12,8 @@ function App() {
     <div className="App">
       <h1>Welcome to My App</h1>
       testing
-      <button
+      {/* // Using fetch */}
+      {/* <button
         onClick={async () => {
           try {
             const response = await fetch("http://localhost:3001/login", {
@@ -26,6 +28,26 @@ function App() {
             });
             const data = await response.json();
             setUseServerState(data);
+          } catch (error) {
+            setUseServerState({
+              status: "error",
+              message: error.message,
+              user: "",
+            });
+          }
+        }}
+      >
+        Fetch Server Status
+      </button> */}
+      {/* Using axios */}
+      <button
+        onClick={async () => {
+          try {
+            const response = await axios.post("http://localhost:3001/login", {
+              username: "admin",
+              password: "1234",
+            });
+            setUseServerState(response.data);
           } catch (error) {
             setUseServerState({
               status: "error",
